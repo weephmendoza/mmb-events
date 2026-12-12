@@ -4,7 +4,7 @@ export const site = {
   description:
     'MMB Events is a Philippine event management company with 30 years and 200+ productions in corporate, government, institutional and brand events, from planning to technical production and audio-visual presentations.',
   url: 'https://www.mmb-events.com',
-  email: 'contact@mmb-events.com',
+  email: 'contact.mmbevents@gmail.com',
   website: 'www.mmb-events.com',
   address: 'Brgy. Concepcion Uno, Marikina City',
   phones: [
