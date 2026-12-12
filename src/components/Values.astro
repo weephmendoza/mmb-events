@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+import team from '../assets/photos/values.jpg';
+import { values } from '../data/site';
+---
+<section class="section section--tint watermark" id="values" aria-labelledby="values-title">
+  <div class="container values">
+    <figure class="values__media">
+      <div class="leaf values__photo">
+        <Image src={team} alt="Five MMB production crew members in black polos gathered around a laptop, smiling, with a stage rig behind them." sizes="(min-width: 62rem) 520px, 100vw" widths={[400, 560, 693]} />
+      </div>
+    </figure>
+    <div>
+      <SectionTitle id="values-title" first="Our" second="values" />
+      <ul class="values__list">
+        {values.map((v) => (
+          <li class="value">
+            <span class="tab"><Icon name={v.icon} /></span>
+            <div>
+              <h3 class="value__title"><span class="value__cap">{v.initial}</span>{v.rest}</h3>
+              <p>{v.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .values { display: grid; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  @media (min-width: 62rem) { .values { grid-template-columns: 1fr 1fr; } }
+  .values__photo { aspect-ratio: 4 / 3; }
+  .values__list { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }
+  .value { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .value .tab { width: 4rem; height: 4rem; }
+  .value .tab svg { width: 2rem; height: 2rem; }
+  .value__title {
+    font-family: var(--font-display); font-weight: 700; text-transform: uppercase; color: var(--copper-500);
+    font-size: clamp(1.05rem, 2vw, 1.3rem); letter-spacing: 0.02em; line-height: 1.15; margin-bottom: 0.35rem;
+  }
+  .value__cap { font-size: 1.55em; font-weight: 800; line-height: 0.8; }
+</style>

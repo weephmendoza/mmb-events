@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { nav, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <Image src={logo} alt={site.name} width={300} height={176} />
+      <p class="footer__tag">{site.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer__nav">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <address class="footer__contact">
+      <span>{site.address}</span>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <span>{site.phones.map((p) => p.label).join('  /  ')}</span>
+    </address>
+  </div>
+  <p class="container footer__legal">&copy; {year} {site.name}. All rights reserved.</p>
+</footer>
+
+<style>
+  .footer { background: var(--grey-200); padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem; border-radius: clamp(2rem, 8vw, 6rem) 0 0 0; }
+  .footer__inner { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 62rem) { .footer__inner { grid-template-columns: auto 1fr auto; gap: 3rem; } .footer__nav { justify-content: center; } }
+  .footer__brand img { mix-blend-mode: multiply; width: 9.5rem; height: auto; }
+  .footer__tag { margin-top: 0.4rem; font-family: var(--font-display); font-weight: 800; font-style: italic; color: var(--ink); }
+  .footer__nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  .footer__nav a { font-family: var(--font-display); font-weight: 600; text-decoration: none; color: var(--grey-700); }
+  .footer__nav a:hover { color: var(--copper-700); }
+  .footer__contact { display: grid; gap: 0.25rem; font-style: normal; font-size: 0.96rem; color: var(--grey-700); }
+  .footer__contact a { text-decoration: none; }
+  .footer__contact a:hover { color: var(--copper-700); text-decoration: underline; }
+  .footer__legal { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--grey-300); font-size: 0.88rem; color: var(--grey-700); }
+</style>

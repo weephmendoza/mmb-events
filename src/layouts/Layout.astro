@@ -1,66 +1,63 @@
 ---
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/bodoni-moda';
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+
 interface Props {
   title?: string;
+  description?: string;
 }
+const {
+  title = `${site.name} | ${site.tagline}`,
+  description = site.description,
+} = Astro.props;
+const canonical = new URL('/', Astro.site ?? site.url).href;
 
-const { title = "MMB Events" } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  slogan: site.tagline,
+  description,
+  url: canonical,
+  email: site.email,
+  telephone: site.phones[0].href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Brgy. Concepcion Uno',
+    addressLocality: 'Marikina City',
+    addressCountry: 'PH',
+  },
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#cc8450" />
     <title>{title}</title>
-
-    <meta
-      name="description"
-      content="MMB Events is a Philippine event management company specializing in corporate, government, and institutional events."
-    />
-
-    <link rel="icon" href="/favicon.ico" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <script>
+      import '../scripts/app';
+    </script>
   </body>
 </html>
-
-<style is:global>
-  :root {
-    --maroon: #7b1215;
-    --gold: #c79a4a;
-    --navy: #234a72;
-    --white: #ffffff;
-    --light: #f7f5f2;
-    --text: #333333;
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family:
-      Inter,
-      Arial,
-      Helvetica,
-      sans-serif;
-    color: var(--text);
-    background: white;
-    line-height: 1.6;
-  }
-
-  .container {
-    width: min(1100px, 92%);
-    margin: auto;
-  }
-</style>

@@ -1,0 +1,134 @@
+/* ---------- Design tokens (palette taken from the MMB company profile) ---------- */
+:root {
+  --copper-50: #fcf6f0;
+  --copper-100: #f6e7d8;
+  --copper-300: #e4bd96;
+  --copper-400: #d9a06c;
+  --copper-500: #cc8450; /* brand copper: large type and graphics */
+  --copper-700: #a85f2b; /* small text and button fills (4.8:1 on white) */
+  --copper-900: #5a3316;
+
+  --grey-100: #f2f2f2;
+  --grey-200: #e6e6e6;
+  --grey-300: #c9c9c9;
+  --grey-500: #8a8a8a;
+  --grey-700: #595959;
+  --ink: #2b2927;
+  --paper: #ffffff;
+
+  --font-display: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', Georgia, serif;
+
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 4.75rem;
+  --section-y: clamp(4.5rem, 9vw, 8rem);
+
+  /* the leaf-shaped photo mask used throughout the profile */
+  --leaf-bl: 0 0 0 clamp(4rem, 30%, 15rem) / 0 0 0 clamp(4rem, 55%, 12rem);
+  --leaf-diag: clamp(3rem, 22%, 11rem) 0 clamp(3rem, 22%, 11rem) 0 / clamp(3rem, 38%, 11rem) 0 clamp(3rem, 38%, 11rem) 0;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible {
+  outline: 3px solid var(--copper-700);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection { background: var(--copper-300); color: var(--ink); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--ink); color: #fff; padding: 0.6rem 1rem; border-radius: 0.5rem;
+  transition: top 0.15s;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Layout helpers ---------- */
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--section-y); position: relative; }
+.section--tint { background: var(--copper-50); }
+
+/* faint "mmb" watermark, as on the profile's pages */
+.watermark::after {
+  content: 'mmb';
+  position: absolute; right: -2%; bottom: -0.12em;
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(9rem, 28vw, 24rem); line-height: 1;
+  color: #fbf1e7; letter-spacing: -0.04em;
+  pointer-events: none; user-select: none; z-index: 0;
+}
+.section--tint.watermark::after { color: #f8eadc; }
+.watermark { overflow: clip; }
+.watermark > * { position: relative; z-index: 1; }
+
+/* ---------- Photos ---------- */
+.leaf { overflow: hidden; border-radius: var(--leaf-bl); background: var(--grey-200); }
+.leaf--diag { border-radius: var(--leaf-diag); }
+.leaf img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Typography ---------- */
+.lead { font-size: clamp(1.125rem, 1.6vw, 1.3rem); line-height: 1.6; color: var(--grey-700); }
+.h3 {
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  line-height: 1.15; color: var(--copper-500); text-transform: uppercase; letter-spacing: 0.005em;
+}
+.h3 + .sub { font-family: var(--font-display); font-weight: 700; color: var(--grey-500); font-size: clamp(1rem, 1.7vw, 1.25rem); margin-top: 0.35rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0.75rem 1.6rem; border-radius: 999px 999px 999px 0.35rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; text-decoration: none;
+  border: 2px solid transparent; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn--primary { background: var(--copper-700); color: #fff; }
+.btn--primary:hover { background: var(--copper-900); }
+.btn--ghost { border-color: var(--grey-300); color: var(--ink); background: transparent; }
+.btn--ghost:hover { border-color: var(--copper-700); color: var(--copper-700); }
+.btn:active { transform: translateY(1px); }
+
+/* copper rounded "tab" used for numbers and icons in the profile */
+.tab {
+  flex: none; display: grid; place-items: center;
+  width: 3.25rem; height: 3.25rem; color: #fff;
+  background: linear-gradient(145deg, var(--copper-400), var(--copper-500) 55%, var(--copper-700));
+  border-radius: 0.5rem 1.25rem 0.5rem 0.5rem;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1;
+}
+.tab svg { width: 1.7rem; height: 1.7rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

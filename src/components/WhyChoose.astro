@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+import plans from '../assets/photos/blueprint.jpg';
+import { whyChoose } from '../data/site';
+---
+<section class="section section--tint" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <SectionTitle id="why-title" first="Why choose" second="MMB?" />
+    <div class="why">
+      <div>
+        <p class="lead why__lead">At MMB Events, we offer:</p>
+        <ul class="why__list">
+          {whyChoose.map((w) => (
+            <li><span class="why__tick"><Icon name="tick" /></span>{w}</li>
+          ))}
+        </ul>
+      </div>
+      <figure class="why__quote">
+        <div class="leaf why__photo">
+          <Image src={plans} alt="A production team member's hand marking up a venue floor plan with a pen." sizes="(min-width: 62rem) 520px, 100vw" widths={[400, 560, 648]} />
+        </div>
+        <blockquote>
+          <p>Detail is not just a priority, it is an obsession.</p>
+        </blockquote>
+        <figcaption>
+          At MMB Events, every celebration is more than an event: it is an experience thoughtfully designed, professionally managed, and passionately delivered. We are dedicated to turning your vision into unforgettable moments that leave lasting impressions.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  @media (min-width: 62rem) { .why { grid-template-columns: 0.9fr 1.1fr; } }
+  .why__lead { margin-bottom: 1.25rem; }
+  .why__list { display: grid; gap: 0.35rem; }
+  .why__list li {
+    display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 0; border-bottom: 1px solid var(--copper-100);
+    font-family: var(--font-display); font-weight: 600; font-size: 1.05rem;
+  }
+  .why__tick { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--copper-700); color: #fff; }
+  .why__tick svg { width: 1rem; height: 1rem; }
+
+  .why__photo { aspect-ratio: 16 / 10; }
+  .why__quote blockquote { margin: 2rem 0 1.25rem; }
+  .why__quote blockquote p {
+    font-family: var(--font-display); font-style: italic; font-weight: 800; text-transform: uppercase;
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.12; color: var(--copper-500);
+  }
+  .why__quote figcaption { max-width: 36rem; color: var(--grey-700); }
+</style>

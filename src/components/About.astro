@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import SectionTitle from './SectionTitle.astro';
+import camera from '../assets/photos/about-b.jpg';
+import { vision, mission } from '../data/site';
+---
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <SectionTitle id="about-title" first="About" second="us" />
+
+    <div class="about">
+      <div class="about__copy">
+        <h3 class="h3">Three decades of mastery</h3>
+        <p class="sub">30 Years. 200+ Productions. Zero Compromises.</p>
+
+        <h4 class="about__h4">Architect of the extraordinary</h4>
+        <p>In an industry saturated with "vendors," there are precious few curators. For thirty years, we have operated at the intersection of logistical precision and creative brilliance, producing international conventions that don't just run smoothly, but resonate deeply.</p>
+        <p>We do not simply manage events; we engineer experiences that elevate corporate identity into cultural moments.</p>
+      </div>
+      <figure class="about__media">
+        <div class="leaf about__photo">
+          <Image src={camera} alt="A broadcast camera operator filming a stage with warm spotlights." sizes="(min-width: 62rem) 480px, 100vw" widths={[360, 480, 640]} />
+        </div>
+      </figure>
+    </div>
+
+    <div class="discipline">
+      <h3 class="h3">The discipline of production</h3>
+      <p class="sub">200+ Audio Visual Presentations</p>
+      <p>From intimate boardroom projections to massive multi-screen spectacles, we have produced over two hundred AVPs. Our work transforms raw data into compelling narratives, ensuring every slide, transition, and lighting cue serves the emotional arc of your message. Precision is not a goal; it is the standard.</p>
+    </div>
+
+    <div class="vm" id="vision-mission">
+      <article class="vm__block">
+        <h3 class="ribbon">Vision</h3>
+        <p>{vision}</p>
+      </article>
+      <article class="vm__block">
+        <h3 class="ribbon">Mission</h3>
+        <ul class="vm__list">
+          {mission.map((m) => <li>{m}</li>)}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  @media (min-width: 62rem) { .about { grid-template-columns: 1.1fr 0.9fr; } }
+  .about__copy p { max-width: 38rem; }
+  .about__copy p + p { margin-top: 1rem; }
+  .about__h4 {
+    margin: 2rem 0 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--copper-700);
+  }
+  .about__media { justify-self: center; width: min(100%, 24rem); }
+  .about__photo { aspect-ratio: 1 / 1.04; }
+
+  .discipline {
+    margin-top: clamp(3rem, 6vw, 5rem); padding: clamp(1.75rem, 4vw, 3rem);
+    background: var(--copper-50); border-radius: 0 clamp(2rem, 6vw, 5rem) 0 0;
+    border-left: 4px solid var(--copper-500);
+  }
+  .discipline p:last-child { margin-top: 1rem; max-width: 52rem; }
+
+  .vm { display: grid; gap: clamp(2rem, 5vw, 4rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
+  @media (min-width: 62rem) { .vm { grid-template-columns: 0.9fr 1.1fr; align-items: start; } }
+  .vm__block > p { max-width: 36rem; }
+
+  /* copper ribbon label from the profile: flat on the left, sweeping curve on the right */
+  .ribbon {
+    display: inline-block; margin-bottom: 1.5rem; padding: 0.55rem 3.5rem 0.55rem 1.25rem;
+    font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.1; color: #fff;
+    background: linear-gradient(100deg, var(--copper-700), var(--copper-500) 60%, var(--copper-400));
+    border-radius: 0 3.2rem 0 0;
+  }
+
+  .vm__list { display: grid; gap: 1.1rem; }
+  .vm__list li { position: relative; padding-left: 1.5rem; }
+  .vm__list li::before {
+    content: ''; position: absolute; left: 0; top: 0.7em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--copper-500);
+  }
+</style>

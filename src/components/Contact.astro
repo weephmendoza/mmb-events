@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+import { site, eventTypes } from '../data/site';
+---
+<section class="section watermark" id="contact" aria-labelledby="contact-title">
+  <div class="container contact">
+    <div>
+      <SectionTitle id="contact-title" first="Let's" second="talk" />
+      <p class="lead contact__lead">Tell us about the event you have in mind. We will reply with questions, ideas and a clear next step.</p>
+      <ul class="info">
+        <li><span class="tab"><Icon name="pin" /></span><span>{site.address}</span></li>
+        <li><span class="tab"><Icon name="mail" /></span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><span class="tab"><Icon name="globe" /></span><a href={`https://${site.website}`} rel="noopener">{site.website}</a></li>
+        <li>
+          <span class="tab"><Icon name="phone" /></span>
+          <span class="info__phones">
+            {site.phones.map((p) => <a href={`tel:${p.href}`}>{p.label}</a>)}
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <form class="form" data-enquiry-form data-to={site.email} novalidate>
+      <h3 class="form__title">Event enquiry</h3>
+      <div class="form__grid">
+        <label class="field">
+          <span>Full name</span>
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label class="field">
+          <span>Mobile number <small>(optional)</small></span>
+          <input name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+        </label>
+        <label class="field">
+          <span>Organization <small>(optional)</small></span>
+          <input name="organization" type="text" autocomplete="organization" />
+        </label>
+        <label class="field">
+          <span>Type of event</span>
+          <select name="type" required>
+            <option value="" disabled selected>Choose one</option>
+            {eventTypes.map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span>Target date <small>(optional)</small></span>
+          <input name="date" type="date" />
+        </label>
+        <label class="field field--wide">
+          <span>Tell us about your event</span>
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+      </div>
+      <div class="form__foot">
+        <button class="btn btn--primary" type="submit">Send enquiry</button>
+        <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  @media (min-width: 62rem) { .contact { grid-template-columns: 0.85fr 1.15fr; } }
+  .contact__lead { max-width: 28rem; margin: -1rem 0 2rem; }
+  .info { display: grid; gap: 1.1rem; }
+  .info li { display: flex; align-items: center; gap: 1rem; font-size: 1.05rem; }
+  .info .tab { width: 3rem; height: 3rem; }
+  .info .tab svg { width: 1.45rem; height: 1.45rem; }
+  .info a { text-decoration: none; }
+  .info a:hover { color: var(--copper-700); text-decoration: underline; text-underline-offset: 0.25em; }
+  .info__phones { display: flex; flex-direction: column; }
+
+  .form {
+    padding: clamp(1.5rem, 4vw, 2.5rem); background: #fff; border: 1px solid var(--grey-200);
+    border-radius: 0.5rem clamp(2rem, 6vw, 4.5rem) 0.5rem 0.5rem; box-shadow: 0 30px 60px -44px rgb(90 51 22 / 0.5);
+  }
+  .form__title { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; color: var(--copper-500); text-transform: uppercase; margin-bottom: 1.25rem; }
+  .form__grid { display: grid; gap: 1.1rem 1.25rem; }
+  @media (min-width: 40rem) { .form__grid { grid-template-columns: 1fr 1fr; } .field--wide { grid-column: 1 / -1; } }
+  .field { display: grid; gap: 0.4rem; font-weight: 700; font-size: 0.93rem; }
+  .field small { font-weight: 400; color: var(--grey-700); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 0.75rem 0.9rem; border: 1.5px solid var(--grey-300); border-radius: 0.4rem; background: #fff;
+    font-weight: 400; font-size: 1rem; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field textarea { resize: vertical; min-height: 8rem; }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: var(--grey-500); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--copper-700); box-shadow: 0 0 0 3px var(--copper-100); }
+  .field :user-invalid { border-color: #b3261e; }
+  .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+  .form__status { font-size: 0.95rem; color: var(--grey-700); flex: 1 1 14rem; }
+</style>

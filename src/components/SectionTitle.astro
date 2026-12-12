@@ -1,0 +1,23 @@
+---
+/** Two-tone heading with the grey block marker used in the company profile. */
+interface Props { first: string; second: string; id?: string }
+const { first, second, id } = Astro.props;
+---
+<h2 class="title" id={id}>
+  <span class="title__first">{first}</span> <span class="title__second">{second}</span>
+</h2>
+
+<style>
+  .title {
+    display: flex; align-items: center; gap: 0.9rem;
+    font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(2rem, 5.2vw, 3.6rem); line-height: 1.02; letter-spacing: -0.01em;
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  }
+  .title::before {
+    content: ''; flex: none; align-self: stretch; width: clamp(1.4rem, 3vw, 2.1rem);
+    background: linear-gradient(90deg, var(--grey-300) 0 52%, var(--grey-200) 52% 100%);
+  }
+  .title__first { color: var(--grey-500); }
+  .title__second { color: var(--copper-500); }
+</style>

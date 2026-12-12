@@ -1,46 +1,30 @@
-# Astro Starter Kit: Basics
+# MMB Events website (Astro)
+
+Static single-page site built from the MMB Events company profile.
+
+## Run it
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs the static site to ./dist
+npm run preview  # serve ./dist locally
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Requires Node 22.23.4 or newer (see `engines` in package.json).
 
-## 🚀 Project Structure
+## Where things live
 
-Inside of your Astro project, you'll see the following folders and files:
+| Path | What it holds |
+| --- | --- |
+| `src/data/site.ts` | All copy: contact details, services, team bios, client list, values. Edit text here. |
+| `src/styles/global.css` | Design tokens (copper and grey palette from the profile), reset, shared classes. |
+| `src/components/` | One component per section: Hero, About, Values, Services, Clients, Team, WhyChoose, Contact. |
+| `src/scripts/app.ts` | Sticky-header state, mobile menu, scroll spy, enquiry form. |
+| `src/assets/photos`, `src/assets/logos` | Images cropped from the profile PDF. Replace with originals for sharper results. |
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Notes
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- The enquiry form has no server. It opens the visitor's email app with a filled-in message to `contact@mmb-events.com`. To receive submissions directly, point the form at a service such as Formspree or Netlify Forms.
+- Set the real domain in `astro.config.mjs` (`site`) so canonical and Open Graph URLs are correct.
+- Fonts are self-hosted through Fontsource (Montserrat, Lato, Bodoni Moda); nothing loads from Google.

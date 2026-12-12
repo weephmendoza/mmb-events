@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { nav, site } from '../data/site';
+---
+<header class="header" data-header>
+  <div class="container header__bar">
+    <a class="header__brand" href="#home" aria-label={`${site.name}, back to top`}>
+      <Image src={logo} alt="" width={236} height={138} loading="eager" />
+    </a>
+
+    <nav class="header__nav" id="site-nav" aria-label="Primary">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} data-nav-link>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn--primary header__cta" href="#contact" data-nav-link-cta>Plan your event</a>
+    </nav>
+
+    <button class="header__toggle" type="button" data-menu-button aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: 50; height: var(--header-h);
+    background: rgb(255 255 255 / 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .header[data-scrolled] { border-color: var(--grey-200); box-shadow: 0 6px 24px -18px rgb(60 40 20 / 0.5); }
+  .header__bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .header__brand { display: block; flex: none; line-height: 0; mix-blend-mode: multiply; }
+  .header__brand img { height: 3.5rem; width: auto; }
+
+  .header__nav { display: flex; align-items: center; gap: 2rem; }
+  .header__nav ul { display: flex; gap: 0.25rem; }
+  .header__nav li a:not(.btn) {
+    display: block; padding: 0.55rem 0.85rem; border-radius: 0.4rem;
+    font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; text-decoration: none; color: var(--grey-700);
+    position: relative; transition: color 0.2s;
+  }
+  .header__nav li a:not(.btn)::after {
+    content: ''; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.2rem; height: 2px;
+    background: var(--copper-500); transform: scaleX(0); transform-origin: left; transition: transform 0.25s;
+  }
+  .header__nav li a:not(.btn):hover { color: var(--ink); }
+  .header__nav li a[aria-current='true'] { color: var(--copper-700); }
+  .header__nav li a:hover::after, .header__nav li a[aria-current='true']::after { transform: scaleX(1); }
+  .header__cta { min-height: 2.6rem; padding-block: 0.5rem; font-size: 0.88rem; }
+
+  .header__toggle {
+    display: none; width: 2.9rem; height: 2.9rem; border: 0; background: transparent; border-radius: 0.5rem;
+    cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 0.32rem;
+  }
+  .header__toggle span { width: 1.5rem; height: 2px; background: var(--ink); transition: transform 0.25s, opacity 0.2s; }
+  [data-open] .header__toggle span:nth-child(1) { transform: translateY(0.45rem) rotate(45deg); }
+  [data-open] .header__toggle span:nth-child(2) { opacity: 0; }
+  [data-open] .header__toggle span:nth-child(3) { transform: translateY(-0.45rem) rotate(-45deg); }
+
+  @media (max-width: 61.99rem) {
+    .header__toggle { display: flex; }
+    .header__nav {
+      position: absolute; left: 0; right: 0; top: var(--header-h);
+      flex-direction: column; align-items: stretch; gap: 1rem; padding: 1rem var(--gutter) 1.5rem;
+      background: #fff; border-bottom: 1px solid var(--grey-200);
+      box-shadow: 0 24px 40px -28px rgb(60 40 20 / 0.55);
+      visibility: hidden; opacity: 0; transform: translateY(-0.5rem);
+      transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
+    }
+    [data-open] .header__nav { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    .header__nav ul { flex-direction: column; }
+    .header__nav li a:not(.btn) { padding: 0.9rem 0.25rem; font-size: 1.05rem; border-bottom: 1px solid var(--grey-100); border-radius: 0; }
+    .header__nav li a:not(.btn)::after { display: none; }
+  }
+</style>

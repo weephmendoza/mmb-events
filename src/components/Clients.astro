@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import SectionTitle from './SectionTitle.astro';
+import { clientGroups } from '../data/site';
+
+const logos = import.meta.glob<ImageMetadata>('../assets/logos/*.png', { eager: true, import: 'default' });
+const logoFor = (file: string) => logos[`../assets/logos/${file}.png`];
+---
+<section class="section section--tint" id="clients" aria-labelledby="clients-title">
+  <div class="container">
+    <SectionTitle id="clients-title" first="Trusted by" second="leading organizations" />
+    <p class="lead clients__lead">
+      We proudly serve industries including food manufacturing, non-governmental organizations, multi-level marketing, and government sectors.
+    </p>
+
+    {clientGroups.map((group) => (
+      <div class="group">
+        <h3 class="group__title">{group.title}</h3>
+        <ul class="wall">
+          {group.logos.map((l) => (
+            <li class="wall__item">
+              <Image src={logoFor(l.file)} alt={l.name} style={`width:${l.w}px`} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .clients__lead { max-width: 44rem; margin: -1rem 0 clamp(2rem, 4vw, 3rem); }
+  .group + .group { margin-top: clamp(2rem, 4vw, 3rem); }
+  .group__title {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--copper-700);
+    padding-bottom: 0.75rem; margin-bottom: 1.25rem; border-bottom: 2px solid var(--copper-100);
+  }
+  .wall { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+  .wall__item {
+    display: grid; place-items: center; min-height: 6.5rem; padding: 1rem 1.5rem;
+    background: #fff; border: 1px solid var(--grey-200); border-radius: 0.4rem 1.5rem 0.4rem 0.4rem;
+    flex: 0 1 auto;
+  }
+  .wall__item img { max-width: 100%; height: auto; }
+</style>

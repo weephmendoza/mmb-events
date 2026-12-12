@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import SectionTitle from './SectionTitle.astro';
+import trophy from '../assets/photos/founder.jpg';
+import { founder, team } from '../data/site';
+---
+<section class="section watermark" id="team" aria-labelledby="team-title">
+  <div class="container">
+    <SectionTitle id="team-title" first="Our" second="team" />
+
+    <article class="founder">
+      <figure class="founder__media">
+        <div class="leaf founder__photo">
+          <Image src={trophy} alt="The Event Organizer of the Year trophy awarded to Marjorie G. Mendoza." widths={[163]} sizes="160px" />
+        </div>
+      </figure>
+      <div class="founder__body">
+        <h3 class="founder__name">{founder.name}</h3>
+        <p class="founder__role">{founder.role}</p>
+        {founder.intro.map((p) => <p>{p}</p>)}
+        <p class="founder__award">{founder.award}</p>
+
+        <details class="more">
+          <summary>Selected productions and credentials</summary>
+          <ul class="more__list">
+            {founder.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+        </details>
+        <p class="founder__note">{founder.teamNote}</p>
+      </div>
+    </article>
+
+    <h3 class="h3 frontline__title">In the frontline</h3>
+    <ul class="frontline">
+      {team.map((m) => (
+        <li class="member">
+          <div class="member__head">
+            <span class="member__avatar" aria-hidden="true">{m.initials}</span>
+            <div>
+              <h4 class="member__name">{m.name}</h4>
+              <p class="member__role">{m.role}</p>
+            </div>
+          </div>
+          <details class="more">
+            <summary>Read profile<span class="sr-only"> of {m.name}</span></summary>
+            <div class="member__bio">
+              {m.bio.map((p) => <p>{p}</p>)}
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .founder { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  @media (min-width: 48rem) { .founder { grid-template-columns: 10rem 1fr; } }
+  .founder__photo { aspect-ratio: 1 / 2; max-width: 10rem; border-radius: 0.5rem 3rem 0.5rem 0.5rem; }
+  .founder__photo img { object-position: center; }
+  .founder__name { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.5rem, 3.2vw, 2.2rem); line-height: 1.1; color: var(--copper-500); }
+  .founder__role { font-style: italic; color: var(--grey-500); font-weight: 700; margin: 0.35rem 0 1.25rem; }
+  .founder__body > p + p { margin-top: 1rem; }
+  .founder__body > .founder__award { padding: 1rem 1.25rem; background: var(--copper-50); border-left: 4px solid var(--copper-500); }
+  .founder__note { margin-top: 1.5rem; color: var(--grey-700); font-size: 0.98rem; }
+  .founder__body .more { margin-top: 1.25rem; }
+
+  .frontline__title { margin: clamp(3rem, 6vw, 5rem) 0 1.5rem; }
+  .frontline { display: grid; gap: 0 clamp(1.5rem, 4vw, 3rem); }
+  @media (min-width: 62rem) { .frontline { grid-template-columns: 1fr 1fr; } }
+  .member { padding: 1.4rem 0; border-top: 1px solid var(--grey-200); align-self: start; }
+  .member__head { display: flex; gap: 1rem; align-items: center; }
+  .member__avatar {
+    flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50% 50% 50% 0.3rem;
+    background: linear-gradient(145deg, var(--copper-400), var(--copper-700)); color: #fff;
+    font-family: var(--font-display); font-weight: 800; font-size: 1rem; letter-spacing: 0.02em;
+  }
+  .member__name { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; line-height: 1.25; color: var(--ink); }
+  .member__role { font-size: 0.95rem; color: var(--grey-700); line-height: 1.45; margin-top: 0.15rem; }
+  .member .more { margin-top: 0.9rem; margin-left: calc(3.4rem + 1rem); }
+  .member__bio { display: grid; gap: 0.9rem; padding: 1rem 0 0.25rem; font-size: 0.98rem; }
+
+  /* shared disclosure style */
+  .more summary {
+    display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; list-style: none;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--copper-700);
+    padding: 0.35rem 0;
+  }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after {
+    content: ''; width: 0.55rem; height: 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px); transition: transform 0.2s;
+  }
+  .more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .more summary:hover { color: var(--copper-900); }
+  .more__list { display: grid; gap: 0.8rem; padding: 0.9rem 0 0.25rem; }
+  .more__list li { position: relative; padding-left: 1.4rem; font-size: 0.98rem; }
+  .more__list li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--copper-500); }
+  @media (max-width: 47.99rem) { .member .more { margin-left: 0; } }
+</style>
